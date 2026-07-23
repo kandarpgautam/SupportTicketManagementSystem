@@ -1,7 +1,6 @@
 import type {
   Comment,
   CreateTicketRequest,
-  ErrorResponse,
   Ticket,
   TicketStatus,
   UpdateTicketRequest,
@@ -14,9 +13,21 @@ async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
     let message = `Request failed (${response.status})`;
     try {
-      const error = (await response.json()) as ErrorResponse;
-      if (error.message) {
-        message = error.message;
+      const body = await response.json();
+      if (typeof body === 'object' && body !== null) {
+        if ('message' in body && typeof body.message === 'string') {
+          message = body.message;
+        } else if ('errors' in body && typeof body.errors === 'object' && body.errors !== null) {
+          const errors = body.errors as Record<string, string[]>;
+          const details = Object.values(errors).flat().filter(Boolean);
+          if (details.length > 0) {
+            message = details.join(' ');
+          } else if ('title' in body && typeof body.title === 'string') {
+            message = body.title;
+          }
+        } else if ('title' in body && typeof body.title === 'string') {
+          message = body.title;
+        }
       }
     } catch {
       // ignore parse errors
