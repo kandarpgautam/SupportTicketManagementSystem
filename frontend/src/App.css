@@ -1,0 +1,279 @@
+:root {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #1a1f2e;
+  background: #f4f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: #1f3a5f;
+  color: #fff;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  opacity: 0.85;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.sidebar,
+.detail {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(31, 58, 95, 0.08);
+}
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d5dbe7;
+  border-radius: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.ticket-list h2,
+.detail h2,
+.detail h3 {
+  margin-top: 0;
+}
+
+.ticket-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ticket-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e4e9f2;
+  background: #fafbfd;
+  border-radius: 10px;
+  padding: 0.85rem;
+  cursor: pointer;
+}
+
+.ticket-card.active {
+  border-color: #2f6fed;
+  background: #eef4ff;
+}
+
+.ticket-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.ticket-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ticket-meta {
+  margin: 0.35rem 0 0;
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-open { background: #e8f1ff; color: #1d4ed8; }
+.status-inprogress { background: #fff4e5; color: #b45309; }
+.status-resolved { background: #e7f8ef; color: #047857; }
+.status-closed { background: #eceff4; color: #475467; }
+.status-cancelled { background: #fdecec; color: #b42318; }
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #2f6fed;
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #eef2f8;
+  color: #1f3a5f;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: #667085;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.status-section,
+.comments-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e4e9f2;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.comments {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.comments li {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.comments li p {
+  margin: 0 0 0.35rem;
+}
+
+.comments li span {
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.state {
+  color: #667085;
+}
+
+.state.empty {
+  font-style: italic;
+}
+
+.detail-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.banner {
+  margin: 1rem 2rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.banner.error {
+  background: #fdecec;
+  color: #b42318;
+}
+
+.banner.inline {
+  margin: 0 0 0.75rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(520px, 100%);
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
